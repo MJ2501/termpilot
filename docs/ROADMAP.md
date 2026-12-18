@@ -24,3 +24,16 @@ Keep platform assumptions isolated from Phase 1. Test Linux, macOS and Windows a
 runners become available; record actual coverage. Maintain usage documentation
 and security regression tests with each feature. Evaluate native packaging and
 release automation separately when the CLI stabilizes; neither blocks early learning.
+
+## Dependencies and approval gates
+
+- **Phase 1 implemented locally:** see [progress](PROGRESS.md) for checks and gaps.
+- **Phase 2 next, not approved:** consume a minimal view of Phase 1 facts.
+  Choose the client and model only after approval. See [ADR 003](adr/003-client.md).
+- **Phases 3–5 future:** structured proposals precede simulation; demonstrate
+  policy against simulated dispatch before introducing any real operation.
+- **Phases 6–7 future:** monitoring must work independently of inference.
+  Verified examples require verification and separate consent; the synthetic
+  benchmark does not require collection.
+- **Phases 8–11 future:** compare providers and local models against the
+  baseline before optimization or routing. Local inspection must never require cloud access.

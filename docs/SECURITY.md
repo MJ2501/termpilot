@@ -1,6 +1,19 @@
 # Security and privacy requirements
 
-Design requirements, not implemented protections. Assume malicious model output,
+## Threat model and current boundary
+
+Protect credentials, local data, terminal integrity and user control over actions.
+Today the CLI treats shell names and executable-looking files as hints. It
+reports normalized labels and presence flags, not raw paths. It disables
+argument-file expansion and invokes neither discovered tools nor a provider.
+Tool flags can reveal installed software; inspect output before sharing.
+A bounded entry count does not bound filesystem latency or prevent mounted
+storage access. Build downloads are separate from runtime inspection.
+
+There is no execution, approval or audit subsystem today. The following are
+future requirements, not implemented enforcement.
+
+Assume malicious model output,
 misleading terminal content, untrusted working directories and changing filesystem
 targets. A compromised host or provider cannot be made trustworthy by prompting.
 

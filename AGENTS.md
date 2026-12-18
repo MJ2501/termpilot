@@ -14,7 +14,7 @@ the local application owns permissions and actions.
 - Follow the [security requirements](docs/SECURITY.md). Never print, hardcode or
   commit credentials, including in fixtures. Never send real machine data in tests.
   Model responses are proposals, never authority to run a tool.
-- Add unit and integration coverage alongside behavior. Once the wrapper exists,
+- Add unit and integration coverage alongside behavior. For code or build changes,
   run `./mvnw test` (Windows: `mvnw.cmd test`). Default tests must work with
   cached dependencies and no API key, model, network service or elevated privileges.
   Use synthetic fixtures, temporary directories and fake provider responses.
@@ -22,3 +22,24 @@ the local application owns permissions and actions.
 - Update [architecture](docs/ARCHITECTURE.md), [decisions](docs/DECISIONS.md) and
   progress as appropriate. Distinguish plans from verified behavior. Report actual
   checks, failures and untested platforms.
+
+## Handoff between independent sessions
+
+Use the repository and Git history as shared memory, not private conversation
+history. Do not assume another developer has your local files or approvals.
+
+1. Read [contributing](CONTRIBUTING.md), progress, roadmap, architecture,
+   security and relevant [ADRs](docs/DECISIONS.md). Inspect branch, status,
+   recent commits, source and tests. Separate local work from merged changes.
+2. Explain scope before editing. Check for overlapping work. Flag conflicting
+   evidence and ask about significant unresolved choices; never invent rationale.
+3. Keep CLI rendering separate from platform detection. Never launch discovered
+   tools. Future provider adapters translate data only; never grant them dispatch.
+4. Whenever implementation or architecture changes, update relevant documentation
+   and ADRs in the same change. Record verification, gaps, blockers and next steps
+   in progress. Update README/onboarding for usage or setup, architecture for
+   boundaries, security for trust changes and roadmap for sequencing. Record
+   significant choices in individual ADRs and maintain the decision index.
+   Preserve superseded records and link replacements.
+5. Review the diff for unintended files and secrets. Report checks, failures,
+   omissions and open decisions. Never claim a local change is merged.
