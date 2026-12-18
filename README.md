@@ -2,4 +2,4 @@
 
 > Your terminal. Your system. Your AI.
 
-A local-first, SLM-powered terminal agent for context-aware command generation, multi-step execution, system monitoring, and intelligent troubleshooting.
+An AI-powered terminal agent for context-aware command generation, agentic execution, system monitoring, and intelligent troubleshooting, with extensible cloud and local model support.
