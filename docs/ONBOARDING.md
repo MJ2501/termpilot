@@ -50,22 +50,22 @@ can be the immediate parent even if a login shell is configured.
 ## Trace your first request
 
 The [build](../pom.xml) selects dependencies and the executable entry point.
-Follow the production package under src/main/java/io/github/mj2501/termpilot:
+Follow the production package under src/main/java/org/termpilot:
 
-1. [TermPilot](../src/main/java/io/github/mj2501/termpilot/TermPilot.java)
+1. [TermPilot](../src/main/java/org/termpilot/TermPilot.java)
    constructs Picocli and supplies detection lazily. Compare help with context.
-2. [ContextCommand](../src/main/java/io/github/mj2501/termpilot/cli/ContextCommand.java)
+2. [ContextCommand](../src/main/java/org/termpilot/cli/ContextCommand.java)
    asks for one snapshot, then selects text or JSON.
-3. [PlatformDetector](../src/main/java/io/github/mj2501/termpilot/platform/PlatformDetector.java)
+3. [PlatformDetector](../src/main/java/org/termpilot/platform/PlatformDetector.java)
    separates live inputs in current() from fixture-friendly detect(). Trace
    the configured shell and parent separately, then follow the PATH loop.
-4. [EnvironmentSnapshot](../src/main/java/io/github/mj2501/termpilot/context/EnvironmentSnapshot.java)
+4. [EnvironmentSnapshot](../src/main/java/org/termpilot/context/EnvironmentSnapshot.java)
    freezes the sorted tool map before returning it to the renderer.
 
 The matching test package under src/test/java contains
-[PlatformDetectorTest](../src/test/java/io/github/mj2501/termpilot/PlatformDetectorTest.java)
+[PlatformDetectorTest](../src/test/java/org/termpilot/PlatformDetectorTest.java)
 for synthetic platforms and file probes, and
-[CliTest](../src/test/java/io/github/mj2501/termpilot/CliTest.java)
+[CliTest](../src/test/java/org/termpilot/CliTest.java)
 for in-process command parsing and captured output. The JAR checks above
 exercise packaging separately.
 

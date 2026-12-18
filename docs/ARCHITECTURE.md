@@ -22,7 +22,7 @@ See [progress](PROGRESS.md) for checks and [ADRs](DECISIONS.md) for decisions.
 Only the first row exists. Other rows describe future responsibilities.
 
 Phase 1 uses one standalone Java 21 Maven module, Picocli at the edge, no Spring Boot.
-Under `io.github.mj2501.termpilot`, introduce packages only when needed:
+Under `org.termpilot`, introduce packages only when needed:
 
 | Packages | Owner and boundary |
 | --- | --- |

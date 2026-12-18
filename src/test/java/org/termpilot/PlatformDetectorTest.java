@@ -1,6 +1,6 @@
-package io.github.mj2501.termpilot;
+package org.termpilot;
 
-import io.github.mj2501.termpilot.platform.PlatformDetector;
+import org.termpilot.platform.PlatformDetector;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Map;

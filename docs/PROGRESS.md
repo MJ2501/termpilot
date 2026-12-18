@@ -29,6 +29,10 @@ local context in text and JSON. See [usage](../README.md).
 
 ## Repository handoff
 
+Local Phase 1 cleanup: moved sources, tests and Maven group to `org.termpilot`.
+Linux: `./mvnw test` (8 passed), `./mvnw clean package` and packaged CLI
+`--version` passed. Native macOS and Windows remain unverified.
+
 At review, the local origin/main reference pointed to PR #1 merge `00ed4db`.
 The initial commit and README revisions through `c6fcea1` described the idea;
 `4de02ad` added the design and instructions. That merge contains **no Java

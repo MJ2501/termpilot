@@ -1,6 +1,6 @@
-package io.github.mj2501.termpilot.platform;
+package org.termpilot.platform;
 
-import io.github.mj2501.termpilot.context.EnvironmentSnapshot;
+import org.termpilot.context.EnvironmentSnapshot;
 import java.nio.file.Files;
 import java.nio.file.InvalidPathException;
 import java.nio.file.Path;

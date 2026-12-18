@@ -1,7 +1,7 @@
-package io.github.mj2501.termpilot.cli;
+package org.termpilot.cli;
 
 import com.google.gson.Gson;
-import io.github.mj2501.termpilot.context.EnvironmentSnapshot;
+import org.termpilot.context.EnvironmentSnapshot;
 import java.util.function.Supplier;
 import picocli.CommandLine.Command;
 import picocli.CommandLine.Model.CommandSpec;

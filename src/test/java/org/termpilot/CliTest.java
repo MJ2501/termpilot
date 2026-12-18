@@ -1,7 +1,7 @@
-package io.github.mj2501.termpilot;
+package org.termpilot;
 
 import com.google.gson.JsonParser;
-import io.github.mj2501.termpilot.platform.PlatformDetector;
+import org.termpilot.platform.PlatformDetector;
 import java.io.PrintWriter;
 import java.io.StringWriter;
 import java.util.Map;

@@ -1,4 +1,4 @@
-package io.github.mj2501.termpilot.context;
+package org.termpilot.context;
 
 import java.util.Collections;
 import java.util.Map;

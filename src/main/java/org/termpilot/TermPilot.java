@@ -1,8 +1,8 @@
-package io.github.mj2501.termpilot;
+package org.termpilot;
 
-import io.github.mj2501.termpilot.cli.ContextCommand;
-import io.github.mj2501.termpilot.context.EnvironmentSnapshot;
-import io.github.mj2501.termpilot.platform.PlatformDetector;
+import org.termpilot.cli.ContextCommand;
+import org.termpilot.context.EnvironmentSnapshot;
+import org.termpilot.platform.PlatformDetector;
 import java.util.function.Supplier;
 import picocli.CommandLine;
 import picocli.CommandLine.Command;

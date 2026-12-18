@@ -1,6 +1,6 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0">
   <modelVersion>4.0.0</modelVersion>
-  <groupId>io.github.mj2501</groupId>
+  <groupId>org.termpilot</groupId>
   <artifactId>termpilot</artifactId>
   <version>0.1.0</version>
   <properties>
@@ -47,7 +47,7 @@
               <createDependencyReducedPom>false</createDependencyReducedPom>
               <transformers>
                 <transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
-                  <mainClass>io.github.mj2501.termpilot.TermPilot</mainClass>
+                  <mainClass>org.termpilot.TermPilot</mainClass>
                 </transformer>
               </transformers>
             </configuration>
