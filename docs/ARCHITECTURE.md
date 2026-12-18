@@ -1,15 +1,27 @@
-# TermPilot architecture — design for review
+# TermPilot architecture
 
-**Your terminal. Your system. Your AI.**
+## Implemented: local CLI (Phase 1)
 
-Start with cloud reasoning and local control. The first learning goal is to build
-a reliable agent loop without also operating an inference server. Later, compare
-smaller local models against measured cloud baselines. See [milestones](ROADMAP.md)
-and [decision status](DECISIONS.md). Nothing below implies a shipped feature.
+See [progress](PROGRESS.md) for checks and [ADRs](DECISIONS.md) for decisions.
 
-## Runtime boundaries
+1. TermPilot.main wires PlatformDetector.current as a lazy supplier, registers
+   ContextCommand with Picocli and returns its exit code to the OS. Argument-file
+   expansion is disabled. Invalid arguments produce a generic diagnostic (exit 2).
+2. Help and version bypass detection. For context, ContextCommand requests one
+   snapshot. PlatformDetector reads JVM OS and architecture properties, the
+   immediate parent command when available, SHELL or ComSpec, and PATH.
+3. Detection maps recognized names to labels and checks a fixed list of tools
+   using file metadata. See [lookup limits](../README.md). No process is started.
+4. EnvironmentSnapshot defensively copies tool flags into an unmodifiable sorted
+   map. ContextCommand writes text or Gson JSON to the configured output writer.
+   JSON fields are os, architecture, configuredShell, invokingShell and tools
+   (a name-to-boolean object). No raw paths are included.
 
-Proposed: one standalone Java 21 Maven module, Picocli at the edge, no Spring Boot.
+## Package boundaries
+
+Only the first row exists. Other rows describe future responsibilities.
+
+Phase 1 uses one standalone Java 21 Maven module, Picocli at the edge, no Spring Boot.
 Under `io.github.mj2501.termpilot`, introduce packages only when needed:
 
 | Packages | Owner and boundary |
@@ -24,7 +36,7 @@ Under `io.github.mj2501.termpilot`, introduce packages only when needed:
 | `monitoring`, `notification` | Collect events and deliver rule-based alerts without an inference dependency. |
 | `evaluation` | Score frozen examples and manage separately consented exports. |
 
-## First provider
+## Planned: first provider (Phase 2)
 
 Start with one small model interface. Phase 2 needs a bounded prompt, a response
 schema and a structured suggestion or explicit failure. Include command text,
@@ -46,7 +58,7 @@ See the [OpenAI quickstart](https://developers.openai.com/api/docs/quickstart),
 [structured outputs](https://developers.openai.com/api/docs/guides/structured-outputs)
 and [function calling](https://developers.openai.com/api/docs/guides/function-calling).
 
-## One request through the system
+## Planned: suggestion and agent lifecycle (Phases 2–5)
 
 1. **Understand and inspect.** Collect the user's goal and relevant local facts.
    For “list the largest files here,” the cloud may need Linux, Bash and available
@@ -71,7 +83,7 @@ steps, retries, tokens and elapsed time. Stop on cancellation, exhausted budget
 or unresolved ambiguity. A provider outage must not disable local inspection or
 monitoring. Before Phase 5, use simulated results only for agent tool calls.
 
-## Independent paths
+## Future: independent paths (Phases 6–11)
 
 Monitoring collectors feed deterministic rules, local events and notifications.
 Optional diagnosis receives sanitized evidence after detection; it cannot suppress

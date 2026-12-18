@@ -1,6 +1,6 @@
 # TermPilot progress
 
-**Status: revised architecture awaiting review. Phase 1 has not started.**
+**Status: Phase 1 implemented. Phase 2 has not started.**
 
 ## Repository baseline
 
@@ -15,14 +15,38 @@ No Maven project, wrapper, application sources, tests or license were present.
 - [Eleven-phase roadmap](ROADMAP.md) and [security requirements](SECURITY.md)
 - [Decision record](DECISIONS.md) distinguishing requirements from proposals
 
-No application build, automated application tests, model calls or execution
-experiments have been performed. No provider is integrated.
+## Phase 1 — CLI and environment
 
-## Next review
+Implemented the Maven Wrapper, standalone Java 21 CLI, help, version and
+local context in text and JSON. See [usage](../README.md).
 
-Confirm the single-module layout, provider boundary and simulated-to-live tool
-sequence. After explicit implementation approval, begin only Phase 1. Select
-the concrete OpenAI model and client during Phase 2, not during CLI setup.
+- Linux amd64: wrapper tests passed normally and offline (8 tests, no skips).
+  Packaging succeeded; checked help, version and both context formats on the JAR.
+- Initial sandbox DNS failure required Maven Central access for setup.
+- Windows and macOS covered by synthetic fixtures only; native runs pending.
+- No model integration or tool execution. Phase 2 (OpenAI suggestions)
+  awaits approval; client and model selection remain open.
 
-For future updates, record the phase, delivered behavior, checks actually run,
-platform coverage and remaining limitations.
+## Repository handoff
+
+At review, the local origin/main reference pointed to PR #1 merge `00ed4db`.
+The initial commit and README revisions through `c6fcea1` described the idea;
+`4de02ad` added the design and instructions. That merge contains **no Java
+implementation**. Phase 1 verification above applies to the working tree,
+not that commit. A checkout of that revision cannot run the build.
+
+- **In progress:** Phase 1 delivery and the collaboration documentation are
+  pending review. Include the wrapper scripts, wrapper properties, build file,
+  sources, tests and ignore rules when preparing Phase 1 for sharing.
+- **Partial verification:** platform fixtures are not native OS runs. The
+  executable-marker test is disabled on Windows. No Phase 2 code exists.
+- **Known limitations:** parent identity may be unavailable or reflect a launcher.
+  Tool discovery can miss relative entries, later directories and shell aliases.
+  File presence does not prove usability. No other confirmed blocker for local use.
+- **Next:** review the changes together, record the merged revision when shared,
+  and verify on native macOS and Windows when available. Phase 2 requires explicit
+  approval; then evaluate the client and model against the [architecture](ARCHITECTURE.md).
+
+For each handoff include scope, evidence (commands and platform), incomplete
+work, blockers and the next authorized action. Link the relevant PR or commit
+when known. Keep historical observations distinct from current status.
